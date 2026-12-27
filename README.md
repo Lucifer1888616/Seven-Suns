@@ -1,6 +1,6 @@
 # Seven-Suns
 
-## Seven Suns 137 — Visitors from the Seven Stars
+## Seven Suns 138 — The Wild Provinces
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
@@ -24,6 +24,7 @@ python3 test128.py
 python3 test130.py
 python3 test132.py
 python3 test133.py
+python3 test138.py
 ```
 
 The HTML template is in src/game. Edit the template and regenerate SevenSuns.html. Tests write local screenshots into src.
