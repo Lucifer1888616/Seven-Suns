@@ -28,7 +28,7 @@ with sync_playwright() as p:
   assert state('f.max')==8+2
  def finish():
   # Put the ship beside the Face and let one real shot land the last blow.
-  ev("(()=>{let f=war133.state().fight;f.safe=99;f.boss.h=.01;f.ranks=[];f.wave=3;f.charge=f.slam=null;f.bolts=[];f.motes=[];f.shots=[{x:f.boss.x,y:f.boss.y,u:0,v:0,light:f.id===0?f.decree:f.light,power:1}]})()")
+  ev("(()=>{let f=war133.state().fight;f.safe=99;f.boss.h=.01;f.ranks=[];f.wave=3;f.charge=f.slam=null;f.bolts=[];f.motes=[];f.shots=[{x:f.boss.x,y:f.boss.y,u:0,v:0,light:f.id===0?f.decree:f.id===6?(f.ward+1)%3:f.light,power:1}]})()")
   page.wait_for_timeout(120)
  for i in range(6):
   open_face(i)
@@ -61,11 +61,28 @@ with sync_playwright() as p:
   page.wait_for_timeout(600);key('Enter');assert state('s.view')=='map'
  assert state('s.felled')==63
  # Keeping the splinter leaves the seventh sun dark and asks again.
- key('7');assert state('s.view')=='cube';snap('cube133');key('3');snap('keep133');key('Enter');key('7')
+ key('7');assert state('[s.view,s.pick]')==['brief',6];snap('priest134');key('Enter')
+ # He wards against one light, then turns the ward to the light in use.
+ ev('war133.state().fight.safe=99')
+ def hit(light):
+  before=state('f.boss.h')
+  ev(f"(()=>{{let f=war133.state().fight;f.shots=[{{x:f.boss.x,y:f.boss.y,u:0,v:0,light:{light},power:1}}]}})()")
+  page.wait_for_timeout(80);return before-state('f.boss.h')
+ assert hit(0)==0 and hit(1)==1
+ key('3');ev('war133.state().fight.change=.01');page.wait_for_timeout(80)
+ assert state('f.ward')==2 and hit(2)==0 and hit(0)==1
+ ev('war133.state().fight.boss.h=war133.state().fight.boss.max/3+.5');hit(0)
+ assert state('f.phase')==3 and ev('war133.playing()')>0
+ page.wait_for_timeout(1500);snap('fight134');key('p');assert ev('war133.playing()')==0;key('p')
+ finish();assert state('[s.view,s.felled]')==['won',127]
+ page.wait_for_timeout(600);key('Enter');assert state('s.view')=='cube';snap('cube133');key('3');snap('keep133');key('Enter');key('7')
  assert state('s.view')=='cube';key('1');page.wait_for_timeout(100);snap('end133');key('Enter');snap('lit133')
  page.reload();ready();ev('muted=true');key('w')
- assert state('[s.felled,s.choice]')==[63,1]
+ assert state('[s.felled,s.choice]')==[127,1]
  key('r');key('r');assert state('[s.felled,s.choice]')==[0,0]
+ # A splinter decided under v133 keeps its ending and meets no Priest.
+ key('Escape');ev("""localStorage.setItem('sevenSuns.war133','{"felled":63,"choice":2}')""");page.reload();ready();ev('muted=true');key('w')
+ key('7');assert state('s.view')=='end';key('Enter');key('r');key('r')
  # Losing and retrying.
  key('1');key('Enter');ev('(()=>{let f=war133.state().fight;f.hp=1;f.safe=0;f.bolts=[{x:f.x,y:f.y,u:0,v:0,r:4,col:"#fff"}]})()')
  page.wait_for_timeout(120);assert state('s.view')=='lost';snap('lost133')

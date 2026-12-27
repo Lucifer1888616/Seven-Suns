@@ -1,6 +1,7 @@
-// SEVEN SUNS CXXXIII • The War of the Six Faces
+// SEVEN SUNS CXXXIII • The War of the Six Faces   /   CXXXIV • The Obsidian High Priest
 // The Six Faces of Dominion, their catechism and the choice over the splinter are adapted from
 // The Pleiadian Wars by The Logos / Moshe Reed and its game Kingdoms of Min-Hapi (CC BY-SA 4.0).
+// The High Priest, his ward and the splinter are adapted from the same source.
 // The battles above the seven suns are new to this game.
 const war133=(()=>{
 const key='sevenSuns.war133'
@@ -23,23 +24,32 @@ const faces=[
   fell:'Nothing more is spent. What was taken goes home.'},
  {name:'Perpetuity',arm:'Wisdom',ask:'What is Perpetuity?',claim:'That this never end.',life:150,x:320,y:196,
   tell:'It turns like a wheel: close in, or far off. It does not accept that it has ended.',
-  fell:'You stopped striking, and it was able to end.'}]
+  fell:'You stopped striking, and it was able to end.'},
+ {name:'The High Priest',title:'The Obsidian High Priest',arm:'Liberation',life:260,x:320,y:285,
+  quote:'“With the Faces down, the temple doors have no oath to hold them.”',
+  tell:'He wards against the light you are using. Change your light, or wait for the ward to turn.',
+  fell:'He is down, and the splinter is in your hand.'}]
+// Bits 0–5 of felled are the Faces and bit 6 is the High Priest.
+const title=c=>c.title||'Face of '+c.name
+const faced=()=>(felled&63)===63
+// A splinter already decided under v133 is not guarded again.
+const guarded=()=>faced()&&!(felled&64)&&!choice
 const endings=[
  ['Break it','It breaks more easily than it had led anyone to expect.'],
  ['Seal it in plain sight','A thing watched by many may hold. Nothing holds for ever.'],
  ['Keep it','No one takes it from you by force. That would be its way. You will be asked again.']]
 let felled=0,choice=0
-try{let a=JSON.parse(localStorage.getItem(key)||'{}');felled=a.felled&63;choice=[1,2,3].includes(a.choice)?a.choice:0}catch{}
+try{let a=JSON.parse(localStorage.getItem(key)||'{}');felled=a.felled&127;choice=[1,2,3].includes(a.choice)?a.choice:0}catch{}
 function remember(){try{localStorage.setItem(key,JSON.stringify({felled,choice}))}catch{}}
 let view='map',pick=0,age=0,paused=false,f=null,gift={story:0,meal:0,vigil:0},wipe=0,mouse=null,keyed=false
 const still=()=>settings[4]
 function enter(){
- mode='war';view='map';paused=false;down=false;wipe=age=0;mouse=null
+ score();mode='war';view='map';paused=false;down=false;wipe=age=0;mouse=null
  for(let k in K)K[k]=0
  if(document.pointerLockElement)document.exitPointerLock()
  let home=temple116.guests()
  gift={story:home.filter(k=>k===1).length,meal:home.filter(k=>k===2).length,vigil:home.filter(k=>k===3).length}
- pick=nextFace()
+ pick=faced()?6:nextFace()
 }
 function leave(){mode='menu';f=null;down=false;until=0}
 function nextFace(){for(let i=0;i<6;i++)if(!(felled&(1<<i)))return i;return 0}
@@ -49,7 +59,7 @@ function fight(){
  view='fight';age=0;paused=false;down=false;mouse=null
  for(let k in K)K[k]=0
  f={id:pick,t:0,x:320,y:310,hp:hull,max:hull,safe:1.5,dash:0,rest:0,cool:0,light:0,arm:0,
-  boss:{x:320,y:92,h:faces[pick].life,max:faces[pick].life},
+  boss:{x:320,y:92,h:faces[pick].life,max:faces[pick].life},ward:0,phase:1,
   shots:[],bolts:[],ranks:[],motes:[],wave:0,clock:2,turn:0,decree:0,change:7,adapt:[0,0,0],
   charge:null,slam:null,quiet:null,fallen:0,note:'',noteTime:0}
  say(faces[pick].tell,5)
@@ -94,7 +104,8 @@ function fire(target){
  f.cool=.16
 }
 function strike(s){
- let b=f.boss,c=faces[f.id],power=s.power
+ let b=f.boss,power=s.power
+ if(f.id===6&&s.light===f.ward){say('WARDED against '+lights[f.ward][0]+'. Change your light.',1);return}
  if(f.id===0&&s.light!==f.decree){say('DECREE: only '+lights[f.decree][0]+' may be raised. Press '+(f.decree+1)+'.',1);return}
  if(f.id===1&&f.ranks.length)return
  if(f.id===2&&f.charge?.stage==='rest')power*=2
@@ -111,6 +122,12 @@ function strike(s){
    say(f.fallen>1?'It will rise for as long as you strike. Hold your fire.':'Fallen. Is it? Hold your fire and watch.',4)
    tone(220,110,.8)
   }else win()
+ }else if(f.id===6){
+  let phase=b.h<=b.max/3?3:b.h<=b.max*2/3?2:1
+  if(phase>f.phase){
+   f.phase=phase;f.clock=1.4;tone(147,73,.7)
+   say(phase===2?'The splinter wakes and turns about him.':'He calls the wheel. Close in, or far off.',2.5)
+  }
  }
 }
 function win(){
@@ -178,6 +195,22 @@ function behave(dt){
    else if(m.age>1.3&&gap(m,b)<24){m.gone=true;b.h=min(b.max,b.h+2);say('It drank what returned. Stop the motes.',1.5)}
   }
   f.motes=f.motes.filter(m=>!m.gone)
+ }
+ if(f.id===6){
+  let was=f.change;f.change-=dt
+  if(was>1.2&&f.change<=1.2)say('He is turning his ward toward the light in your hand.',1.2)
+  if(f.change<=0){f.ward=f.light;f.change=6;tone(220,165,.3);say('Ward raised against '+lights[f.ward][0]+'.',2)}
+  b.x=320+sin(f.t*.55)*170;b.y=100+sin(f.t*1.1)*18
+  if(f.slam){
+   f.slam.left-=dt
+   if(f.slam.left<=0){let d=gap(f,b);if(d>72&&d<170)hurtShip();f.slam=null;tone(98,49,.5)}
+  }
+  if(f.clock<=0){
+   f.turn++
+   if(f.phase===3&&f.turn%4===0){f.slam={left:1.7};f.clock=2.2}
+   else{f.turn%2?fan(5,.2,145,'#d8283a'):ring(14,100,'#c8a838',f.turn*.23);f.clock=1.3}
+  }
+  if(f.phase>1&&floor(f.t/.3)!==floor((f.t-dt)/.3))bolt(b.x,b.y,f.t*1.9,95,'#f2e6d4',3)
  }
  if(f.id===5){
   b.x=320+sin(f.t*.35)*60;b.y=150
@@ -259,13 +292,17 @@ function visage(x,y,id,dim){
  if(id===2)stroke(x,y-30,x,y+26,'#b84838',4)
  if(id===3){circle(x,y+10,8,'#3a9a78');circle(x,y+10,4,'#0d070d')}
  if(id===4){circle(x,y+11,4,'#d8d0c0');stroke(x-12,y+4,x,y+11,'#d8d0c0',2);stroke(x+12,y+4,x,y+11,'#d8d0c0',2)}
+ if(id===6){
+  g.beginPath();g.moveTo(x-13,y-24);g.lineTo(x,y-48);g.lineTo(x+13,y-24);g.closePath();g.fillStyle='#1c0a14';g.fill();g.strokeStyle='#c8a838';g.lineWidth=2;g.stroke()
+  let a=still()?0:age*2;cube(x+cos(a)*46,y+sin(a)*20,7,'#ff5468',a)
+ }
  if(id===5){g.lineWidth=2;circle(x,y,20,'#6f86d8',false);for(let i=0;i<6;i++){let a=i*pi/3+(still()?0:age);stroke(x,y,x+cos(a)*20,y+sin(a)*20,'#6f86d8',1)}}
 }
 function mapView(){
  heavens()
  label('THE WAR OF THE SIX FACES',320,26,22,gold,'center','serif')
  label('The black stone stands over the seven suns. Each Face holds one dark.',320,44,11,white)
- faces.forEach((c,i)=>{
+ faces.slice(0,6).forEach((c,i)=>{
   let won=felled&(1<<i),on=pick===i
   sunAt(c.x,c.y,19,won)
   if(!won)cube(c.x,c.y,11,'#d8283a',still()?.5:age*.4+i)
@@ -273,10 +310,11 @@ function mapView(){
   label((i+1)+'  '+c.name,c.x,c.y+44,12,on?white:won?gold:'#c59aa4')
   label(won?c.arm+' returns':'sun darkened',c.x,c.y+57,9,won?jade:'#8d7a90')
  })
- let all=felled===63,lit=choice===1||choice===2
+ let all=faced(),lit=choice===1||choice===2
  sunAt(320,285,17,lit)
  if(all&&!lit)cube(320,285,13,'#d8283a',still()?.5:age*.4)
- label(all?lit?'Liberation   •   '+endings[choice-1][0]:'7   The splinter of the Cube':'The seventh sun waits on six',320,317,12,all?white:'#8d7a90')
+ if(all&&pick===6){g.lineWidth=2;circle(320,285,26,white,false)}
+ label(all?lit?'Liberation   •   '+endings[choice-1][0]:guarded()?'7   The Obsidian High Priest':'7   The splinter of the Cube':'The seventh sun waits on six',320,317,12,all?white:'#8d7a90')
  let n=gift.story+gift.meal+gift.vigil
  label(n?'Travelers at your side:  '+[gift.story&&gift.story+' story (slower fire)',gift.meal&&gift.meal+' meal (+hull)',gift.vigil&&gift.vigil+' vigil (quicker arm)'].filter(Boolean).join('   '):'Travelers who return home from the Green Gate fires will fly with you.',320,334,10,jade)
  label(wipe>0?'Press R again to darken all seven suns':'← → choose    ENTER  approach    R  begin anew    ESC  menu',320,351,11,wipe>0?'#ff7080':gold)
@@ -284,8 +322,8 @@ function mapView(){
 function briefView(){
  heavens();let c=faces[pick]
  visage(320,92,pick,false)
- label('THE FACE OF '+c.name.toUpperCase(),320,160,22,'#ff7080','center','serif')
- label('Catechism:  “'+c.ask+'”   “'+c.claim+'”',320,186,12,white)
+ label((pick<6?'The '+title(c):title(c)).toUpperCase(),320,160,22,'#ff7080','center','serif')
+ label(c.quote||'Catechism:  “'+c.ask+'”   “'+c.claim+'”',320,186,12,white)
  words128(c.tell,80,218,480,15,gold)
  label('WASD / arrows move    SPACE or mouse fire    1 2 3 light    Z dash    Q arm    P pause',320,305,10,jade)
  label('ENTER   Fly        ESC   Return',320,338,13,white)
@@ -298,6 +336,7 @@ function fightView(){
   visage(b.x,b.y,f.id,false)
   if(f.id===1&&f.ranks.length){g.lineWidth=2;circle(b.x,b.y,40,'#8a7ac8',false)}
   if(f.id===0){g.lineWidth=3;circle(b.x,b.y,40,lights[f.decree][1],false)}
+  if(f.id===6){g.lineWidth=3;g.setLineDash([9,7]);circle(b.x,b.y,40,lights[f.ward][1],false);g.setLineDash([]);label('WARD  '+lights[f.ward][0],b.x,b.y+56,10,lights[f.ward][1])}
  }else{
   g.globalAlpha=max(.12,f.quiet/3.5);visage(b.x,b.y,f.id,true);g.globalAlpha=1
   label('HOLD YOUR FIRE   '+f.quiet.toFixed(1),320,250,16,white)
@@ -312,7 +351,7 @@ function fightView(){
  }
  circle(f.x,f.y,3,white)
  rect(0,0,640,36,'#060616d0')
- label('FACE OF '+c.name.toUpperCase(),10,15,12,'#ff7080','left')
+ label((f.id<6?title(c):c.name).toUpperCase(),10,15,12,'#ff7080','left')
  rect(170,7,300,9,'#35222f');rect(170,7,300*b.h/b.max,9,'#d8283a')
  label('HULL '+f.hp+'/'+f.max,630,15,12,white,'right')
  lights.forEach(([name,col],i)=>{
@@ -329,14 +368,14 @@ function resultView(){
  if(!won)visage(320,110,f.id,false)
  label(won?'A SUN RETURNS':'THE SUN STAYS DARK',320,185,24,won?gold:'#ff7080','center','serif')
  label(won?c.fell:'Withdrawing is not surrender. Watch what it does, and return.',320,215,12,white)
- if(won)label('The arm of '+c.arm+' is free.   '+[0,1,2,3,4,5].filter(i=>felled&(1<<i)).length+' / 6 Faces',320,240,12,jade)
+ if(won)label('The arm of '+c.arm+' is free.   '+(f.id<6?[0,1,2,3,4,5].filter(i=>felled&(1<<i)).length+' / 6 Faces':'The temple is open'),320,240,12,jade)
  label(won?'ENTER   Continue':'ENTER   Fly again        ESC   Return',320,320,13,white)
 }
 function cubeView(){
  heavens()
  cube(320,100,52,'#d8283a',still()?.5:age*.15)
  label('“If it is eternal, why must it be defended so?”',320,180,13,gold,'center','serif')
- label('The six Faces are down. A splinter of the Cube would answer to you.',320,204,12,white)
+ label('The splinter of the Cube would answer to you. What will you do with it?',320,204,12,white)
  endings.forEach(([name],i)=>{let x=30+i*200;rect(x,235,180,46,gold);rect(x+1,236,178,44,'#140d22');label((i+1)+'   '+name,x+90,263,11,white)})
  label('1–3  Decide        ESC  Not yet',320,330,12,jade)
 }
@@ -356,17 +395,17 @@ function frame(dt){
  ;({map:mapView,brief:briefView,fight:fightView,won:resultView,lost:resultView,cube:cubeView,end:endView})[view]()
 }
 function approach(i){
- if(i<6)brief(i)
- else if(felled===63){if(choice===1||choice===2){view='end'}else view='cube';age=0}
+ if(i<6||guarded())brief(i)
+ else if(faced()){view=choice===1||choice===2?'end':'cube';age=0}
 }
 function press(k){
  let digit=/^(Digit|Numpad)[1-9]$/.test(k)?+k.slice(-1):0
  if(view==='map'){
   if(k==='Escape')leave()
-  else if(k==='ArrowRight'||k==='ArrowDown'){let n=felled===63?7:6;pick=(pick+1)%n}
-  else if(k==='ArrowLeft'||k==='ArrowUp'){let n=felled===63?7:6;pick=(pick+n-1)%n}
+  else if(k==='ArrowRight'||k==='ArrowDown'){let n=faced()?7:6;pick=(pick+1)%n}
+  else if(k==='ArrowLeft'||k==='ArrowUp'){let n=faced()?7:6;pick=(pick+n-1)%n}
   else if(digit&&digit<=6){approach(digit-1)}
-  else if(digit===7&&felled===63){pick=6;approach(6)}
+  else if(digit===7&&faced()){pick=6;approach(6)}
   else if(k==='Enter')approach(pick)
   else if(k==='KeyR'){if(wipe>0){felled=choice=0;pick=0;wipe=0;remember()}else wipe=3}
  }else if(view==='brief'){
@@ -381,7 +420,9 @@ function press(k){
   else if(k==='Space')keyed=true
   else if(k==='KeyM'){muted=!muted;storePrefs()}
  }else if(view==='won'){
-  if((k==='Enter'||k==='Escape')&&age>.6){view='map';pick=felled===63?6:nextFace()}
+  if((k==='Enter'||k==='Escape')&&age>.6){
+   pick=faced()?6:nextFace();view=f.id===6&&k==='Enter'?'cube':'map';age=0
+  }
  }else if(view==='lost'){
   if(k==='Enter'&&age>.6)fight();else if(k==='Escape')view='map'
  }else if(view==='cube'){
@@ -394,7 +435,7 @@ function click(x,y,button){
  if(button===2){dashShip();return}
  if(view==='map'){
   let i=faces.findIndex(c=>hypot(x-c.x,y-c.y)<34)
-  if(i>=0)approach(i);else if(felled===63&&hypot(x-320,y-285)<34)approach(6);else if(y>340&&x>430)leave()
+  if(i>=0)approach(i);else if(faced()&&hypot(x-320,y-285)<34)approach(6);else if(y>340&&x>430)leave()
  }else if(view==='brief')press(y>318&&x>330?'Escape':'Enter')
  else if(view==='fight'){if(paused)paused=false;else{keyed=false;mouse={x,y};down=true}}
  else if(view==='cube'){if(y>=235&&y<=281)press('Digit'+(1+min(2,floor(max(0,x-30)/200))));else if(y>310)view='map'}
@@ -402,6 +443,8 @@ function click(x,y,button){
 }
 function move(x,y){mouse={x,y};keyed=false}
 function pause(){if(view==='fight')paused=true}
-return {enter,key:press,click,move,pause,frame,
+// The campaign music clock asks for a root note while a battle is being flown.
+const playing=()=>view==='fight'&&!paused?[110,123.47,98,92.5,82.41,87.31,73.42][f.id]:0
+return {enter,key:press,click,move,pause,playing,frame,
  state:()=>({view,pick,felled,choice,paused,gift,fight:f})}
 })()
