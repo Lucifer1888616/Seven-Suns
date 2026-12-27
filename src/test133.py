@@ -84,6 +84,31 @@ with sync_playwright() as p:
  # A splinter decided under v133 keeps its ending and meets no Priest.
  key('Escape');ev("""localStorage.setItem('sevenSuns.war133','{"felled":63,"choice":2}')""");page.reload();ready();ev('muted=true');key('w')
  key('7');assert state('s.view')=='end';key('Enter');key('r');key('r')
+ # The Guardians rise only once the splinter has been decided.
+ key('g');assert not state('s.rubble')
+ ev("""localStorage.setItem('sevenSuns.war133','{"felled":127,"choice":1}')""");page.reload();ready();ev('muted=true');key('w')
+ key('g');assert state('s.rubble');page.wait_for_timeout(600);snap('rubble136')
+ for i in range(6):
+  key(str(i+1));assert state('s.view')=='brief'
+  if i==0:snap('brief136')
+  key('Enter');assert state('f.risen')
+  ev('war133.state().fight.safe=99');page.wait_for_timeout(150)
+  if i==1:assert state('f.ranks.length')==0
+  if i==4:
+   before=state('f.boss.max')
+   ev('(()=>{let f=war133.state().fight;f.boss.h-=50;f.safe=0;f.bolts=[{x:f.x,y:f.y,u:0,v:0,r:4,col:"#fff"}]})()');page.wait_for_timeout(80)
+   assert before-state('f.boss.h')<=38
+   ev('war133.state().fight.safe=99')
+  finish()
+  if i==5:
+   assert state('f.quiet>5');snap('quiet136')
+   ev('war133.state().fight.quiet=.05');page.wait_for_timeout(150)
+  assert state('s.view')=='won',(i,state('[s.view,f.boss.h]'))
+  if i==5:snap('seal136')
+  page.wait_for_timeout(600);key('Enter')
+ assert state('[s.risen,s.felled,s.choice]')==[63,127,1];snap('map136')
+ page.reload();ready();ev('muted=true');key('w');assert state('s.risen')==63
+ key('r');key('r');assert state('[s.felled,s.choice,s.risen]')==[0,0,0]
  # Losing and retrying.
  key('1');key('Enter');ev('(()=>{let f=war133.state().fight;f.hp=1;f.safe=0;f.bolts=[{x:f.x,y:f.y,u:0,v:0,r:4,col:"#fff"}]})()')
  page.wait_for_timeout(120);assert state('s.view')=='lost';snap('lost133')
