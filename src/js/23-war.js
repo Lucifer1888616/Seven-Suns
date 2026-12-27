@@ -488,8 +488,9 @@ function endView(){
 }
 function frame(dt){
  age+=dt;wipe-=dt
- if(view==='fight'&&!paused)step(dt)
+ if(view==='fight'&&!paused){step(dt);if(view==='fight')tips140.war(dt,f)}
  ;({map:mapView,brief:briefView,fight:fightView,won:resultView,lost:resultView,cube:cubeView,end:endView,envoy:envoyView,answer:answerView})[view]()
+ if(view==='fight'&&!paused)tips140.drawWar()
 }
 function approach(i){
  if(i<6||guarded())brief(i)
@@ -559,3 +560,4 @@ const playing=()=>view==='fight'&&!paused?[110,123.47,98,92.5,82.41,87.31,73.42]
 return {enter,key:press,click,move,pause,playing,frame,
  state:()=>({view,pick,felled,choice,risen,rubble,asked,league,paused,gift,fight:f})}
 })()
+

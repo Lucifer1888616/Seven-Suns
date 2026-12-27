@@ -1,3 +1,7 @@
+The sources moved from src/game to src/template.html and src/js. Older notes below that name single scripts are history.
+v141 • Strains show their trait: a molten core on Volatile, egg sacs on Brood, torn afterimages on Rift, flames on Frenzied, three orbs over Scatter and steel plates on Ironbound.
+v140 • Short prompts appear the first time each control matters, one at a time, and clear when you use it. In the options, T turns them off and R shows them again.
+v139 • The play screen is less crowded. Hold Shift to show the field actions, counts and dash readiness that used to stay on screen.
 v138 • Provinces are less uniform, with uneven chambers, winding caves and rock masses. About half of ordinary foes carry a strain: Volatile bursts on death, Brood splits in two, Rift steps away when struck, Frenzied quickens at half life, Scatter fires three ways and Ironbound takes at most 2 damage a hit. All foes are sturdier. Wall art is no longer mirrored or split. Saved provinces keep their old layout; a run code now builds a different map than it did before.
 v137 • After the splinter is decided, V on the war map brings Talia, envoy of the Seven Stars. Ask each traveler who has come home, then answer as a member, a friend, or not yet. You may change the answer later.
 v136 • After the splinter is decided, G on the war map raises the Six Guardians. Each presses its Face’s rule further. Overcome all six for the Seal of the Unruled, which does nothing but mark that you did.
