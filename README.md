@@ -1,6 +1,6 @@
 # Seven-Suns
 
-## Seven Suns 140 — First Steps
+## Seven Suns 141 — Marks of the Strains
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
