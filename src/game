@@ -1,6 +1,9 @@
-<!doctype html><meta charset=utf-8><title>Seven Suns CXXXII • Homecoming</title>
+<!doctype html><meta charset=utf-8><title>Seven Suns CXXXIII • The Six Faces</title>
 <style>body{margin:0;background:#080713;color:#feda90;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,177.77vh);image-rendering:pixelated;cursor:crosshair}details{position:fixed;bottom:0;right:0;opacity:.55;background:#120f20;font:12px monospace;max-width:95vw;max-height:85vh;overflow:auto}pre{white-space:pre-wrap}</style>
-<input id="journey" type="file" accept=".html,.htm" hidden><canvas width=640 height=360></canvas><details><summary>Credits</summary><pre>Seven powers from On the Origin of the World (Nag Hammadi II,5).
+<input id="journey" type="file" accept=".html,.htm" hidden><canvas width=640 height=360></canvas><details><summary>Credits</summary><pre>The War of the Six Faces adapts The Pleiadian Wars by The Logos / Moshe Reed and Kingdoms of Min-Hapi, CC BY-SA 4.0. The battles above the seven suns are new to this game.
+https://github.com/Lucifer1888616/pleiadian-wars
+https://creativecommons.org/licenses/by-sa/4.0/
+Seven powers from On the Origin of the World (Nag Hammadi II,5).
 http://www.gnosis.org/naghamm/origin.html
 Cosmology adapted from Reverend Moshe Reed, The Monad–Logos Framework, Vol. I, chapters 1–11.
 https://archive.org/details/the-monad-logos-framework
@@ -4444,9 +4447,10 @@ function guestPage132(){
  }
  if(talk>=0)dialogue()
  }
- return {enter,key,click,frame,welcome132,vow:()=>vow126,earned:()=>!!(earned130&(1<<path128))}
+ return {enter,key,click,frame,welcome132,guests:()=>register132.slice(),vow:()=>vow126,earned:()=>!!(earned130&(1<<path128))}
 })()
 
+WAR133
 let path128=0,screen128='',page128=0,step128=0,age128=0,done128=0
 try{path128=+(localStorage.getItem('sevenSuns.path')==='1')}catch{}
 const names128=['Divine Presence','Green Emptiness'],world128=['Material','Imaginal','Divine']
@@ -4549,6 +4553,7 @@ function menu(){
  if(slots[2]||volatile){rect(320,252,300,26,ink);label(slots[2]?'B   RESUME EMBEDDED CHECKPOINT':'Tab only • P then X to keep a copy',470,270,12,jade)}
  rect(320,155,300,40,gold);rect(321,156,298,38,'#07313c')
  rect(30,5,292,24,ink);label('N   '+names128[path128].toUpperCase()+'   /   PATHS',176,21,12,c128())
+ rect(330,5,280,24,'#d8283a');rect(331,6,278,22,'#1c0a14');label('W   WAR OF THE SIX FACES',470,21,12,'#ff9aa4')
  label('J   TEMPLE OF MIN-HAPI',470,172,14,gold)
  label('PEACEFUL  •  SEVEN OFFERINGS  •  DIALOGUE',470,187,10,jade)
  rect(320,198,300,25,ink);label('G   DAILY PILGRIMAGE',470,215,12,gold)
@@ -6826,7 +6831,7 @@ function scene(){
  }
  escortHud();if(!atlas)chainPanel();bondCue();direction();chart(atlas)
 }
-function frame(now){if(screen128){age128+=min(.05,(now-prev)/1000);prev=now;draw128();requestAnimationFrame(frame);return}if(mode==='temple'){temple116.frame(min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(frame);return}if(pick86>=0){prev=now;altar86();requestAnimationFrame(frame);return}let dt=min(.05,(now-prev)/1000);prev=now;if(panel>=0){optionsPage();requestAnimationFrame(frame);return}t+=dt
+function frame(now){if(screen128){age128+=min(.05,(now-prev)/1000);prev=now;draw128();requestAnimationFrame(frame);return}if(mode==='war'){war133.frame(min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(frame);return}if(mode==='temple'){temple116.frame(min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(frame);return}if(pick86>=0){prev=now;altar86();requestAnimationFrame(frame);return}let dt=min(.05,(now-prev)/1000);prev=now;if(panel>=0){optionsPage();requestAnimationFrame(frame);return}t+=dt
  if(['song','freed'].includes(mode)){hymn(dt);if(document.pointerLockElement)document.exitPointerLock();requestAnimationFrame(frame);return}
  if(ledger){progress();requestAnimationFrame(frame);return}
  if(guide){journal();requestAnimationFrame(frame);return}
@@ -6905,6 +6910,8 @@ function begin(code,short=false,day=''){
 onkeydown=e=>{
  if(screen128){e.preventDefault();if(!e.repeat)key128(e.code);return}
  if(panel<0&&!transfer&&!calendarOpen&&!guide&&!ledger&&((mode==='menu'&&e.code==='KeyN')||(e.shiftKey&&e.code==='KeyT'&&['menu','temple','play','pause','intro','gift','reflect'].includes(mode)))){e.preventDefault();if(!e.repeat)open128('book');return}
+ if(mode==='war'){e.preventDefault();K[e.code]=1;if(!e.repeat)war133.key(e.code);return}
+ if(mode==='menu'&&e.code==='KeyW'&&!e.repeat&&panel<0&&!calendarOpen&&!transfer&&!guide&&!ledger&&!retrace){war133.enter();return}
  if(mode==='temple'){e.preventDefault();K[e.code]=1;if(!e.repeat)temple116.key(e.code);return}
  if(mode==='menu'&&e.code==='KeyJ'&&panel<0&&!calendarOpen&&!transfer&&!guide&&!ledger&&!retrace){temple116.enter();return}
  if(fall94){if(!e.repeat&&['Enter','Escape'].includes(e.code))fall94=null;return}if(e.code=='Tab')e.preventDefault();K[e.code]=1;if(retrace){e.preventDefault();if(!e.repeat||e.code!=='KeyH')traceStep(e.code);return}if(e.repeat)return
@@ -7069,6 +7076,7 @@ C.oncontextmenu=e=>e.preventDefault()
 C.onmousedown=e=>{
  if(screen128){let u=e.offsetX*640/C.clientWidth,v=e.offsetY*360/C.clientHeight
  key128(screen128==='fire'?(v>=242&&v<=307?'Digit'+(1+min(2,floor(u/215))):'Escape'):screen128==='book'?(v<78?(u<320?'Digit1':'Digit2'):v>304?'Escape':u<320?'ArrowLeft':'ArrowRight'):v>320&&screen128==='rite'?'Escape':'Enter');return}
+ if(mode==='war'){war133.click(e.offsetX*640/C.clientWidth,e.offsetY*360/C.clientHeight,e.button);return}
  if(mode==='temple'){temple116.click(e.offsetX*640/C.clientWidth,e.offsetY*360/C.clientHeight);return}
  if(song96){song96=null;return}if(fall94){fall94=null;return}
  if(pick86>=0){if(e.button===0)close86(true);else if(e.button===2)close86(false);return}
@@ -7101,6 +7109,7 @@ C.onmousedown=e=>{
  if(py>=236&&py<=263)dayChoice('KeyC')
  if(py>=292&&py<=327)dayChoice(px<400?'Enter':'Escape')
  return}
+ if(mode==='menu'&&!transfer&&panel<0&&px>=330&&px<=610&&py>=5&&py<=29){war133.enter();return}
  if(mode==='menu'&&!transfer&&panel<0&&px>=30&&px<=322&&py<=29){open128('book');return}
  if(mode==='menu'&&!transfer&&panel<0&&px>=320&&px<=620&&py>=155&&py<=195){temple116.enter();return}
  if(mode==='menu'&&!transfer&&panel<0&&px>=320&&py>=198&&py<=223){calendarOpen=true;return}
@@ -7148,10 +7157,10 @@ if(e.button===2){dash();return}if(ledger)return
  if(u>=320)return
  if(v>=196&&v<217){if(slots[3]&&u>=176)loadSlot(3);else begin(undefined,true);return}if(v>168&&v<199&&u<320){rank=(rank+1)%3;return}if(v>=220&&v<302)hero=+(v>=261);else if(v>=302){if(u<176)begin();else replayRun()}}else if(mode=='play'&&!atlas){down=true;if(!document.pointerLockElement)C.requestPointerLock?.()?.catch(()=>{})}}
 onmouseup=e=>{if(e.button===1&&wheel78?.button==='mouse')close78();if(!e.button)down=false}
-onmousemove=e=>{if(screen128)return;if(pick86>=0)return;if(wheel78){
+onmousemove=e=>{if(screen128)return;if(mode==='war'){war133.move(e.offsetX*640/C.clientWidth,e.offsetY*360/C.clientHeight);return}if(pick86>=0)return;if(wheel78){
  if(document.pointerLockElement)point78(wheel78.u+e.movementX,wheel78.v+e.movementY)
  else{let b=C.getBoundingClientRect();point78((e.clientX-b.left)*640/b.width-320,(e.clientY-b.top)*360/b.height-177)}
  return}if(panel<0&&!ledger&&!guide&&!atlas&&document.pointerLockElement&&mode=='play')a+=e.movementX*.003*settings[0]/5}
-onblur=()=>{close86(false);if(wheel78)close78(true);if(mode=='play')mode='pause';save();down=false;for(let k in K)K[k]=0}
+onblur=()=>{if(mode==='war')war133.pause();close86(false);if(wheel78)close78(true);if(mode=='play')mode='pause';save();down=false;for(let k in K)K[k]=0}
 Promise.all(Object.values(I).filter(i=>i.decode).map(i=>i.decode())).then(()=>requestAnimationFrame(frame))
 </script>
