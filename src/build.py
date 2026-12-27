@@ -4,6 +4,7 @@ The scripts are joined in filename order into one <script>, so they share a sing
 a const or let must be declared in an earlier file than any code that runs it at load time.
 """
 import base64
+import html
 import json
 from pathlib import Path
 
@@ -34,5 +35,6 @@ script = ''.join(read(path) for path in sorted((here / 'js').glob('*.js')))
 page = (read(here / 'template.html')
         .replace('__GAME__', script)
         .replace('ASSETS', json.dumps({path.stem: data_url(path) for path in files}))
-        .replace('LICENSE', read(freedoom / 'COPYING.adoc')))
+        .replace('LICENSE', read(freedoom / 'COPYING.adoc'))
+        .replace('GPLTEXT', html.escape(read(here.parent / 'LICENSE'), quote=False)))
 (here.parent / 'SevenSuns.html').write_text(page, encoding='utf-8', newline='\n')

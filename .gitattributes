@@ -3,3 +3,4 @@ src/**/*.js text eol=lf
 src/*.html text eol=lf
 src/freedoom-master/COPYING.adoc text eol=lf
 SevenSuns.html text eol=lf
+LICENSE text eol=lf

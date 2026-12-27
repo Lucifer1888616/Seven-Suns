@@ -1,2 +1,3 @@
 src/visit*.png
 __pycache__/
+dist/

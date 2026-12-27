@@ -72,7 +72,8 @@ function ferry(){
  picker.onchange=async()=>{
  let f=picker.files[0];if(!f)return
  try{
- if(f.size>8000000)throw Error()
+ // An exported checkpoint is a whole copy of the game, about 21 MB.
+ if(f.size>64000000)throw Error()
  let s=unpack(await f.text())
  if(mode==='menu'&&panel<0){transfer=s;until=0}
  }catch{notifyPlayer('Use a playable P then X checkpoint')}
