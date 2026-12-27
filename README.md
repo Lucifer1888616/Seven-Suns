@@ -1,6 +1,6 @@
 # Seven-Suns
 
-## Seven Suns 132 — Homecoming
+## Seven Suns 133 — The War of the Six Faces
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
@@ -8,6 +8,8 @@ Download **SevenSuns.html** and open it locally in a desktop browser. The game i
 - Use **WASD** to move and the arrow keys to turn. Press **/** for controls.
 - Press **F** at a Green Gate to meet a traveler. Choose **1–3** to help them before the duel.
 - From the main menu press **J**, **P**, then **H** to visit the Hall of Welcome. Press **T** to cycle through returning travelers or walk up and press **E**. The latest choice for each guest carries across campaigns and restored saves.
+
+- From the main menu press **W** for the **War of the Six Faces**, a separate top-down chapter set in The Pleiadian Wars universe. Move with **WASD** or the arrows, fire with **Space** or the mouse, choose a light with **1–3**, dash with **Z**, use the arm of Min-Hapi with **Q**, pause with **P**. Each Face fights by its own rule. Travelers you helped at the Green Gate give you aid. Its progress is saved separately from the campaign.
 
 See [the game guide](src/README.txt) for the temple, campaign systems and interpretive sources.
 
@@ -19,8 +21,11 @@ From the repository root run the following commands with Python 3. The build use
 cd src
 python3 build.py
 python3 test132.py
+python3 test133.py
 ```
 
 The HTML template is in src/game. Edit the template and regenerate SevenSuns.html. Tests write local screenshots into src.
+
+The War of the Six Faces (`src/war133.js`) adapts the Six Faces of Dominion, their catechism and the choice over the splinter from The Pleiadian Wars by The Logos / Moshe Reed and [Kingdoms of Min-Hapi](https://github.com/Lucifer1888616/pleiadian-wars). That story material is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The battles above the seven suns are new to this game.
 
 The repository includes the existing GPL license. Freedoom assets retain their [license](src/freedoom-master/COPYING.adoc) and [credits](src/freedoom-master/CREDITS).
