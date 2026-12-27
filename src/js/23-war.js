@@ -560,3 +560,4 @@ const playing=()=>view==='fight'&&!paused?[110,123.47,98,92.5,82.41,87.31,73.42]
 return {enter,key:press,click,move,pause,playing,frame,
  state:()=>({view,pick,felled,choice,risen,rubble,asked,league,paused,gift,fight:f})}
 })()
+

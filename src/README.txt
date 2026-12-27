@@ -1,3 +1,4 @@
+The sources moved from src/game to src/template.html and src/js. Older notes below that name single scripts are history.
 v141 • Strains show their trait: a molten core on Volatile, egg sacs on Brood, torn afterimages on Rift, flames on Frenzied, three orbs over Scatter and steel plates on Ironbound.
 v140 • Short prompts appear the first time each control matters, one at a time, and clear when you use it. In the options, T turns them off and R shows them again.
 v139 • The play screen is less crowded. Hold Shift to show the field actions, counts and dash readiness that used to stay on screen.

@@ -1,0 +1,5 @@
+# The build is compared byte for byte, so line endings must not be converted on checkout.
+src/**/*.js text eol=lf
+src/*.html text eol=lf
+src/freedoom-master/COPYING.adoc text eol=lf
+SevenSuns.html text eol=lf

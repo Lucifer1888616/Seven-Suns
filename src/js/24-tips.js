@@ -80,3 +80,4 @@ return {
  on:()=>!off,
  state:()=>({off,now:now?.id||'',seen:[...seen]})}
 })()
+
