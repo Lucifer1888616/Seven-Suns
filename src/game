@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Seven Suns CXXXIX • Clear Sight</title>
+<!doctype html><meta charset=utf-8><title>Seven Suns CXL • First Steps</title>
 <style>body{margin:0;background:#080713;color:#feda90;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,177.77vh);image-rendering:pixelated;cursor:crosshair}details{position:fixed;bottom:0;right:0;opacity:.55;background:#120f20;font:12px monospace;max-width:95vw;max-height:85vh;overflow:auto}pre{white-space:pre-wrap}</style>
 <input id="journey" type="file" accept=".html,.htm" hidden><canvas width=640 height=360></canvas><details><summary>Credits</summary><pre>The War of the Six Faces adapts The Pleiadian Wars by The Logos / Moshe Reed and Kingdoms of Min-Hapi, CC BY-SA 4.0. The battles above the seven suns are new to this game.
 https://github.com/Lucifer1888616/pleiadian-wars
@@ -3108,12 +3108,15 @@ function panelKey(k){
  if(k==='ArrowDown')row=(row+1)%7
  if(k==='ArrowLeft'||k==='ArrowRight'||k==='Enter')setOption(row,k==='ArrowLeft'?-1:1)
  if(k==='KeyD'){settings=factory.slice();muted=false;storePrefs()}
+ if(k==='KeyT')tips140.toggle()
+ if(k==='KeyR')tips140.replay()
 }
 function panelClick(u,v){
  if(v<46&&u>527){panelSwitch(-1);return}
  if(v>50&&v<84&&u>=32&&u<608){panel=floor((u-32)/144);return}
  if(v>310&&u>520){panelSwitch(-1);return}
  if(panel!==0)return
+ if(v>=300&&v<320&&u>172&&u<468){panelKey(u<320?'KeyT':'KeyR');return}
  if(v>=310&&u<172){panelKey('KeyD');return}
  if(v<46&&u<130){panelKey('KeyM');return}
  let i=floor((v-90)/30)
@@ -3146,6 +3149,7 @@ function optionsPage(){
  label('›',543,y+20,19,gold)
  if(i<4)label(settings[i],593,y+19,13,white,'right')
  }}
+ if(!panel){label('T   PLAY TIPS  '+(tips140.on()?'ON':'OFF'),245,314,11,tips140.on()?jade:white);label('R   SHOW TIPS AGAIN',398,314,11,gold)}
  label(panel?'TAB   NEXT PAGE':'D   DEFAULTS',40,328,11,gold,'left')
  label(panel?'1–4   CHANGE PAGE':'↑ ↓  SELECT     ← →  ADJUST',320,328,11,white)
  label('O   RETURN',598,328,11,jade,'right')
@@ -4536,6 +4540,7 @@ function guestPage132(){
 })()
 
 WAR133
+TIPS140
 let path128=0,screen128='',page128=0,step128=0,age128=0,done128=0
 try{path128=+(localStorage.getItem('sevenSuns.path')==='1')}catch{}
 const names128=['Divine Presence','Green Emptiness'],world128=['Material','Imaginal','Divine']
@@ -6923,7 +6928,7 @@ function scene(){
  if(detail()&&!atlas&&nextLock()){
  rect(10,248,108,17,ink);label('X  '+lockNames[nextLock().id].toUpperCase()+' KEY',64,260,11,lockColors[nextLock().id])
  }
- escortHud();if(!atlas)chainPanel();bondCue();direction();chart(atlas)
+ escortHud();if(!atlas)chainPanel();bondCue();direction();chart(atlas);tips140.draw()
 }
 function frame(now){if(screen128){age128+=min(.05,(now-prev)/1000);prev=now;draw128();requestAnimationFrame(frame);return}if(mode==='war'){war133.frame(min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(frame);return}if(mode==='temple'){temple116.frame(min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(frame);return}if(pick86>=0){prev=now;altar86();requestAnimationFrame(frame);return}let dt=min(.05,(now-prev)/1000);prev=now;if(panel>=0){optionsPage();requestAnimationFrame(frame);return}t+=dt
  if(['song','freed'].includes(mode)){hymn(dt);if(document.pointerLockElement)document.exitPointerLock();requestAnimationFrame(frame);return}
@@ -6932,6 +6937,7 @@ function frame(now){if(screen128){age128+=min(.05,(now-prev)/1000);prev=now;draw
  if(mode=='play'&&!atlas){
  let before=n,count=mobs.length,inventory=items.length
  elapsed+=dt;autos+=dt;tick(dt)
+ if(mode==='play')tips140.update(dt)
  if(practice&&(mode==='dead'||!mobs.length)){
  if(repeatHall)endRepeat()
  else if(gauntlet)relayAdvance()

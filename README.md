@@ -1,11 +1,11 @@
 # Seven-Suns
 
-## Seven Suns 139 — Clear Sight
+## Seven Suns 140 — First Steps
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
 - Press **N** to select Divine Presence or Green Emptiness. Press **Enter** from the main menu to begin a campaign.
-- Use **WASD** to move and the arrow keys to turn. Press **/** for controls. The play screen shows what you can act on now; hold **Shift** to list field actions and their counts.
+- Use **WASD** to move and the arrow keys to turn. Press **/** for controls. The play screen shows what you can act on now; hold **Shift** to list field actions and their counts. Short prompts explain each control when it first matters; turn them off or replay them in the options (**O**, then **T** or **R**).
 - Press **F** at a Green Gate to meet a traveler. Choose **1–3** to help them before the duel.
 - From the main menu press **J**, **P**, then **H** to visit the Hall of Welcome. Press **T** to cycle through returning travelers or walk up and press **E**. The latest choice for each guest carries across campaigns and restored saves.
 
@@ -25,6 +25,7 @@ python3 test130.py
 python3 test132.py
 python3 test133.py
 python3 test138.py
+python3 test140.py
 ```
 
 The HTML template is in src/game. Edit the template and regenerate SevenSuns.html. Tests write local screenshots into src.
