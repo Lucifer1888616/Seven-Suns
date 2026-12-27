@@ -1,0 +1,24 @@
+SEVEN SUNS
+
+Open index.html in a desktop web browser. A keyboard is needed; a mouse helps.
+There is no touch or gamepad support. The game runs without a network connection.
+
+CONTROLS
+WASD          move
+Mouse or ← →  turn
+Click / Space cast
+1 2 3 8 9     choose a spell
+Z             dash
+E / Q         powers
+Tab           map
+Shift         slow your foes and list field actions
+P             pause
+O or /        options and help
+
+New to the game? Short prompts explain each control when it first matters.
+On the title screen, press Enter to begin, W for the War of the Six Faces
+and J for the Temple of Min-Hapi.
+
+SAVING
+The game saves in your browser. Keep the file in the same place, or your saves
+may not be found. While paused, press X to download a playable checkpoint.

@@ -1,11 +1,13 @@
 # Seven-Suns
 
-## Seven Suns 141 — Marks of the Strains
+A first-person fantasy action game that runs offline in a desktop browser.
 
-Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
+## Play
+
+Download **SevenSuns.html** and open it. It holds all its art and sound. Progress is stored in your browser, so keep the file in the same place. A keyboard is needed; there is no touch or gamepad support. The play screen shows what you can act on now; hold **Shift** to list field actions. Short prompts explain each control when it first matters; turn them off or replay them in the options (**O**, then **T** or **R**).
 
 - Press **N** to select Divine Presence or Green Emptiness. Press **Enter** from the main menu to begin a campaign.
-- Use **WASD** to move and the arrow keys to turn. Press **/** for controls. The play screen shows what you can act on now; hold **Shift** to list field actions and their counts. Short prompts explain each control when it first matters; turn them off or replay them in the options (**O**, then **T** or **R**).
+- Use **WASD** to move and the arrow keys to turn. Press **/** for controls.
 - Press **F** at a Green Gate to meet a traveler. Choose **1–3** to help them before the duel.
 - From the main menu press **J**, **P**, then **H** to visit the Hall of Welcome. Press **T** to cycle through returning travelers or walk up and press **E**. The latest choice for each guest carries across campaigns and restored saves.
 
@@ -34,6 +36,8 @@ pip install playwright==1.66.1
 playwright install chromium
 python3 src/run_tests.py
 ```
+
+To pack a release, run `python3 src/release.py`. See [the release checklist](docs/release/CHECKLIST.md).
 
 GitHub runs the same checks on every pull request (`.github/workflows/test.yml`), and also fails if `SevenSuns.html` does not match the sources.
 
