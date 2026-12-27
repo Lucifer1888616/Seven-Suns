@@ -1,6 +1,6 @@
 # Seven-Suns
 
-## Seven Suns 134 — The Obsidian High Priest
+## Seven Suns 135 — The Weighing
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
@@ -15,11 +15,13 @@ See [the game guide](src/README.txt) for the temple, campaign systems and interp
 
 ## Build and test
 
-From the repository root run the following commands with Python 3. The build uses the standard library. Browser tests require Python Playwright and Chromium at /usr/bin/chromium.
+From the repository root run the following commands with Python 3. The build uses the standard library. Browser tests require Python Playwright and its Chromium. Set the CHROMIUM environment variable to use another Chromium binary.
 
 ```sh
 cd src
 python3 build.py
+python3 test128.py
+python3 test130.py
 python3 test132.py
 python3 test133.py
 ```

@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Seven Suns CXXXIV • The High Priest</title>
+<!doctype html><meta charset=utf-8><title>Seven Suns CXXXV • The Weighing</title>
 <style>body{margin:0;background:#080713;color:#feda90;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,177.77vh);image-rendering:pixelated;cursor:crosshair}details{position:fixed;bottom:0;right:0;opacity:.55;background:#120f20;font:12px monospace;max-width:95vw;max-height:85vh;overflow:auto}pre{white-space:pre-wrap}</style>
 <input id="journey" type="file" accept=".html,.htm" hidden><canvas width=640 height=360></canvas><details><summary>Credits</summary><pre>The War of the Six Faces adapts The Pleiadian Wars by The Logos / Moshe Reed and Kingdoms of Min-Hapi, CC BY-SA 4.0. The battles above the seven suns are new to this game.
 https://github.com/Lucifer1888616/pleiadian-wars
@@ -1574,7 +1574,7 @@ function court(){
  if(!duel)stash=[max(reserve(),mana),relics,spell,trial?7:max(4,sparks),trial?[]:nav?.sites.map(o=>!!o.blessed),trial?0:nav?.fragments||0,0,trial?0:nav?.quills||0,!trial&&nav?.cuts===3,trial||practice?0:nav?.chests?.reduce((bits,o)=>o.open?bits|(1<<o.id):bits,0)||0];start(n);[mana,relics,spell,sparks=4]=stash;duel=true;mode='intro';down=false
  nav=null;W=19;H=15;x=9.5;y=11.5;gate={x:9.5,y:1.5,k:'gate'}
  courtPlan()
- let life=[16,19,21,20,26,30,40][n]
+ let life=[16,19,21,20,26,30,40][n]*[2,3,4][rank]
  boss={chorus:stash[9]||0,liberty:!!stash[8],plumes:stash[7]||0,courtName:courts[n],gift:stash[6]||[1,2,3].find(i=>stash[5]&(1<<i))||0,boons:[...(stash[4]||[])],x:9.5,y:5.5,b:3,k:'b'+n,h:life,max:life,delay:1,hit:0,round:0,shield:0}
  if(allowed130()&&road131[n]){
  let i=road131[n]-1,k=gain131(i)
@@ -3100,7 +3100,7 @@ function optionsPage(){
 let practice=false,pick=0,late=true,result=''
 const advice=['Leave the circle in any direction.','Move above or below both circles.','Step across the diagonal stripe.','Find a corner between the arms.','Stay between the core and the rim.','Slip into the gap between bands.','Move along a cardinal axis past the core.']
 let board=false,scars=0,temporary=false
-const archiveKey='seven-suns.court.1'
+const archiveKey='seven-suns.court.2'
 function readCourt(){
  try{return JSON.parse(localStorage.getItem(archiveKey))||{}}catch{temporary=true;return {}}
 }
@@ -3129,7 +3129,7 @@ function pacePanel(){
  label(last==null?'BEST '+goal.toFixed(2)+'s':'PACE '+paceText(last),81,92,11,paceColor(last))
  }else label('SET A BEST',81,71,11,gold)
 }
-function relayKey(){return 'seven-suns.gauntlet.'+hero+'.'+rank+'.'+Number(late)}
+function relayKey(){return 'seven-suns.gauntlet2.'+hero+'.'+rank+'.'+Number(late)}
 let entrances=[],repeatHall=null,repeatNote=''
 function keepEntrance(){
  entrances[pick]={hp,mana,cd,sparks,spell,clock,focus,ability:relics}
@@ -4537,7 +4537,7 @@ function leave(){mode='menu';f=null;down=false;until=0}
 function nextFace(){for(let i=0;i<6;i++)if(!(felled&(1<<i)))return i;return 0}
 function brief(i){pick=i;view='brief';age=0}
 function fight(){
- let hull=[10,8,6][rank]+gift.meal
+ let hull=[10,8,6][rank]+min(4,gift.meal)
  view='fight';age=0;paused=false;down=false;mouse=null
  for(let k in K)K[k]=0
  f={id:pick,t:0,x:320,y:310,hp:hull,max:hull,safe:1.5,dash:0,rest:0,cool:0,light:0,arm:0,
@@ -4658,7 +4658,7 @@ function behave(dt){
  }
  if(f.id===3){
   b.x=320+sin(f.t*.7)*130;b.y=104+sin(f.t*1.4)*24
-  if(f.clock<=0){f.turn++;for(let i=0;i<3;i++)bolt(b.x,b.y,f.turn*.37+i*2*pi/3,115,'#4fe0b0');f.clock=.22}
+  if(f.clock<=0){f.turn++;for(let i=0;i<3;i++)bolt(b.x,b.y,f.turn*.37+i*2*pi/3,115,'#4fe0b0');if(f.turn%10===0)fan(3,.2,150,'#d8fff0');f.clock=.22}
  }
  if(f.id===4){
   b.x=320+sin(f.t*.5)*120
@@ -4798,7 +4798,7 @@ function mapView(){
  if(all&&pick===6){g.lineWidth=2;circle(320,285,26,white,false)}
  label(all?lit?'Liberation   •   '+endings[choice-1][0]:guarded()?'7   The Obsidian High Priest':'7   The splinter of the Cube':'The seventh sun waits on six',320,317,12,all?white:'#8d7a90')
  let n=gift.story+gift.meal+gift.vigil
- label(n?'Travelers at your side:  '+[gift.story&&gift.story+' story (slower fire)',gift.meal&&gift.meal+' meal (+hull)',gift.vigil&&gift.vigil+' vigil (quicker arm)'].filter(Boolean).join('   '):'Travelers who return home from the Green Gate fires will fly with you.',320,334,10,jade)
+ label(n?'Travelers at your side:  '+[gift.story&&gift.story+' story (slower fire)',gift.meal&&gift.meal+' meal (+'+min(4,gift.meal)+' hull)',gift.vigil&&gift.vigil+' vigil (quicker arm)'].filter(Boolean).join('   '):'Travelers who return home from the Green Gate fires will fly with you.',320,334,10,jade)
  label(wipe>0?'Press R again to darken all seven suns':'← → choose    ENTER  approach    R  begin anew    ESC  menu',320,351,11,wipe>0?'#ff7080':gold)
 }
 function briefView(){

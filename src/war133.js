@@ -55,7 +55,7 @@ function leave(){mode='menu';f=null;down=false;until=0}
 function nextFace(){for(let i=0;i<6;i++)if(!(felled&(1<<i)))return i;return 0}
 function brief(i){pick=i;view='brief';age=0}
 function fight(){
- let hull=[10,8,6][rank]+gift.meal
+ let hull=[10,8,6][rank]+min(4,gift.meal)
  view='fight';age=0;paused=false;down=false;mouse=null
  for(let k in K)K[k]=0
  f={id:pick,t:0,x:320,y:310,hp:hull,max:hull,safe:1.5,dash:0,rest:0,cool:0,light:0,arm:0,
@@ -176,7 +176,7 @@ function behave(dt){
  }
  if(f.id===3){
   b.x=320+sin(f.t*.7)*130;b.y=104+sin(f.t*1.4)*24
-  if(f.clock<=0){f.turn++;for(let i=0;i<3;i++)bolt(b.x,b.y,f.turn*.37+i*2*pi/3,115,'#4fe0b0');f.clock=.22}
+  if(f.clock<=0){f.turn++;for(let i=0;i<3;i++)bolt(b.x,b.y,f.turn*.37+i*2*pi/3,115,'#4fe0b0');if(f.turn%10===0)fan(3,.2,150,'#d8fff0');f.clock=.22}
  }
  if(f.id===4){
   b.x=320+sin(f.t*.5)*120
@@ -316,7 +316,7 @@ function mapView(){
  if(all&&pick===6){g.lineWidth=2;circle(320,285,26,white,false)}
  label(all?lit?'Liberation   •   '+endings[choice-1][0]:guarded()?'7   The Obsidian High Priest':'7   The splinter of the Cube':'The seventh sun waits on six',320,317,12,all?white:'#8d7a90')
  let n=gift.story+gift.meal+gift.vigil
- label(n?'Travelers at your side:  '+[gift.story&&gift.story+' story (slower fire)',gift.meal&&gift.meal+' meal (+hull)',gift.vigil&&gift.vigil+' vigil (quicker arm)'].filter(Boolean).join('   '):'Travelers who return home from the Green Gate fires will fly with you.',320,334,10,jade)
+ label(n?'Travelers at your side:  '+[gift.story&&gift.story+' story (slower fire)',gift.meal&&gift.meal+' meal (+'+min(4,gift.meal)+' hull)',gift.vigil&&gift.vigil+' vigil (quicker arm)'].filter(Boolean).join('   '):'Travelers who return home from the Green Gate fires will fly with you.',320,334,10,jade)
  label(wipe>0?'Press R again to darken all seven suns':'← → choose    ENTER  approach    R  begin anew    ESC  menu',320,351,11,wipe>0?'#ff7080':gold)
 }
 function briefView(){
