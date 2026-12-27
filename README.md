@@ -1,6 +1,6 @@
 # Seven-Suns
 
-## Seven Suns 136 — The Six Guardians
+## Seven Suns 137 — Visitors from the Seven Stars
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
@@ -9,7 +9,7 @@ Download **SevenSuns.html** and open it locally in a desktop browser. The game i
 - Press **F** at a Green Gate to meet a traveler. Choose **1–3** to help them before the duel.
 - From the main menu press **J**, **P**, then **H** to visit the Hall of Welcome. Press **T** to cycle through returning travelers or walk up and press **E**. The latest choice for each guest carries across campaigns and restored saves.
 
-- From the main menu press **W** for the **War of the Six Faces**, a separate top-down chapter set in The Pleiadian Wars universe. Move with **WASD** or the arrows, fire with **Space** or the mouse, choose a light with **1–3**, dash with **Z**, use the arm of Min-Hapi with **Q**, pause with **P**. Each Face fights by its own rule. When all six are down, the Obsidian High Priest stands between you and the splinter of the Cube. Once you have decided it, press **G** on the war map to face the Six Guardians, a harder optional round. Travelers you helped at the Green Gate give you aid. Its progress is saved separately from the campaign.
+- From the main menu press **W** for the **War of the Six Faces**, a separate top-down chapter set in The Pleiadian Wars universe. Move with **WASD** or the arrows, fire with **Space** or the mouse, choose a light with **1–3**, dash with **Z**, use the arm of Min-Hapi with **Q**, pause with **P**. Each Face fights by its own rule. When all six are down, the Obsidian High Priest stands between you and the splinter of the Cube. Once you have decided it, press **G** on the war map to face the Six Guardians, a harder optional round. Press **V** there to meet Talia, envoy of the Seven Stars: hear the travelers who have come home, then give the Commonwealth your answer. Travelers you helped at the Green Gate give you aid. Its progress is saved separately from the campaign.
 
 See [the game guide](src/README.txt) for the temple, campaign systems and interpretive sources.
 

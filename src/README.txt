@@ -1,3 +1,4 @@
+v137 • After the splinter is decided, V on the war map brings Talia, envoy of the Seven Stars. Ask each traveler who has come home, then answer as a member, a friend, or not yet. You may change the answer later.
 v136 • After the splinter is decided, G on the war map raises the Six Guardians. Each presses its Face’s rule further. Overcome all six for the Seal of the Unruled, which does nothing but mark that you did.
 v135 • Archons now take two, three or four times as many hits on Gentle, Standard and Severe. Court of Echoes and gauntlet records start afresh because old times cannot be compared. In the War of the Six Faces the Face of Assimilation adds an aimed volley and meal travelers add at most four hull.
 v134 • In the War of the Six Faces the Obsidian High Priest now guards the splinter. He wards against the light you are using, so change lights or wait. The war also has music, and its sounds no longer depend on starting a campaign first.

@@ -109,6 +109,19 @@ with sync_playwright() as p:
  assert state('[s.risen,s.felled,s.choice]')==[63,127,1];snap('map136')
  page.reload();ready();ev('muted=true');key('w');assert state('s.risen')==63
  key('r');key('r');assert state('[s.felled,s.choice,s.risen]')==[0,0,0]
+ # The envoy waits for the splinter, and asks that homecoming travelers be heard first.
+ key('v');assert state('s.view')=='map'
+ ev("""localStorage.setItem('sevenSuns.war133','{"felled":127,"choice":3}')""");page.reload();ready();ev('muted=true');key('w')
+ key('v');assert state('s.view')=='envoy';page.wait_for_timeout(600);snap('envoy137')
+ key('Enter');assert state('s.view')=='envoy'
+ key('4');assert state('s.asked')==0
+ for i in (1,2,3,7):key(str(i))
+ snap('heard137');key('Enter');assert state('s.view')=='answer';snap('answer137')
+ key('2');assert state('[s.view,s.league]')==['envoy',2];snap('friend137')
+ key('Enter');key('3');assert state('s.league')==3
+ key('Escape');snap('envoymap137')
+ page.reload();ready();ev('muted=true');key('w');assert state('[s.asked,s.league]')==[71,3]
+ key('r');key('r');assert state('[s.asked,s.league]')==[0,0]
  # Losing and retrying.
  key('1');key('Enter');ev('(()=>{let f=war133.state().fight;f.hp=1;f.safe=0;f.bolts=[{x:f.x,y:f.y,u:0,v:0,r:4,col:"#fff"}]})()')
  page.wait_for_timeout(120);assert state('s.view')=='lost';snap('lost133')

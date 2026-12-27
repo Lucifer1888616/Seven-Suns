@@ -1,8 +1,9 @@
-// SEVEN SUNS CXXXIII • The War of the Six Faces   /   CXXXIV • The Obsidian High Priest   /   CXXXVI • The Six Guardians
+// SEVEN SUNS CXXXIII • The War of the Six Faces   /   CXXXIV • The Obsidian High Priest   /   CXXXVI • The Six Guardians   /   CXXXVII • Visitors from the Seven Stars
 // The Six Faces of Dominion, their catechism and the choice over the splinter are adapted from
 // The Pleiadian Wars by The Logos / Moshe Reed and its game Kingdoms of Min-Hapi (CC BY-SA 4.0).
 // The High Priest, his ward and the splinter are adapted from the same source.
 // The Six Guardians and the Seal of the Unruled follow the same game. How they fight here is new.
+// Talia, the Commonwealth’s offer and her three replies follow the same game. The travelers’ counsel is new.
 // The battles above the seven suns are new to this game.
 const war133=(()=>{
 const key='sevenSuns.war133'
@@ -38,6 +39,19 @@ const guardians=[
  'It forgets what it has taken into itself far more slowly.',
  'It drains you: every wound it gives you returns its strength.',
  'Even fallen, its wheel turns. Hold your fire and keep clear of it.']
+// The seven travelers, in the order the temple knows them.
+const counsel=[
+ ['The ferryman’s daughter','I want the crossing to stay ours. If they bring boats, let them ask who already rows.'],
+ ['The keeper of weights','I will trade with anyone. But we check the scales together, theirs and mine.'],
+ ['The mirror cutter','I would like to see their side of the glass. I would also like to come home.'],
+ ['The unrobed herald','No titles, please. If they can call me by my name, I could be their neighbor.'],
+ ['The field surgeon','Ask what happens when we say no. Ask it before anyone says yes.'],
+ ['The bell keeper','If they come, let the bell call people to the well, not to an army.'],
+ ['The last gatekeeper','Join nothing we cannot walk out of. I know what a gate is for.']]
+const replies=[
+ ['Join, with the right to leave','“It is the only kind of joining we offer that is worth having. Done.”','Member'],
+ ['Friendship, not membership','“Then we will visit, and bring nothing you did not ask for.”','Friend'],
+ ['Not yet','“‘Not yet’ is a fine answer. It has a door in it.”','Neighbour']]
 // Bits 0–5 of felled are the Faces and bit 6 is the High Priest.
 const title=c=>c.title||'Face of '+c.name
 const faced=()=>(felled&63)===63
@@ -47,16 +61,16 @@ const endings=[
  ['Break it','It breaks more easily than it had led anyone to expect.'],
  ['Seal it in plain sight','A thing watched by many may hold. Nothing holds for ever.'],
  ['Keep it','No one takes it from you by force. That would be its way. You will be asked again.']]
-let felled=0,choice=0,risen=0,rubble=false
-try{let a=JSON.parse(localStorage.getItem(key)||'{}');felled=a.felled&127;choice=[1,2,3].includes(a.choice)?a.choice:0;risen=a.risen&63}catch{}
-function remember(){try{localStorage.setItem(key,JSON.stringify({felled,choice,risen}))}catch{}}
+let felled=0,choice=0,risen=0,rubble=false,asked=0,league=0,home=[],heard=-1
+try{let a=JSON.parse(localStorage.getItem(key)||'{}');felled=a.felled&127;choice=[1,2,3].includes(a.choice)?a.choice:0;risen=a.risen&63;asked=a.asked&127;league=[1,2,3].includes(a.league)?a.league:0}catch{}
+function remember(){try{localStorage.setItem(key,JSON.stringify({felled,choice,risen,asked,league}))}catch{}}
 let view='map',pick=0,age=0,paused=false,f=null,gift={story:0,meal:0,vigil:0},wipe=0,mouse=null,keyed=false
 const still=()=>settings[4]
 function enter(){
  score();mode='war';view='map';rubble=false;paused=false;down=false;wipe=age=0;mouse=null
  for(let k in K)K[k]=0
  if(document.pointerLockElement)document.exitPointerLock()
- let home=temple116.guests()
+ home=temple116.guests()
  gift={story:home.filter(k=>k===1).length,meal:home.filter(k=>k===2).length,vigil:home.filter(k=>k===3).length}
  pick=faced()?6:nextFace()
 }
@@ -327,10 +341,49 @@ function visage(x,y,id,dim){
  if(id===5){g.lineWidth=2;circle(x,y,20,'#6f86d8',false);for(let i=0;i<6;i++){let a=i*pi/3+(still()?0:age);stroke(x,y,x+cos(a)*20,y+sin(a)*20,'#6f86d8',1)}}
 }
 function seal(x,y,r){g.lineWidth=2;circle(x,y,r,'#f2e8c0',false);circle(x,y,r*.45,'#f2e8c0',false)}
+// Talia asks that your people be heard first: every traveler who has come home.
+const unheard=()=>home.filter((k,i)=>k&&!(asked&(1<<i))).length
+function visit(){if(choice){view='envoy';heard=-1;age=0;tone(330,660,.4)}}
+function hear(i){
+ if(!home[i])return
+ heard=i;asked|=1<<i;remember();tone(392,440,.2)
+}
+function envoyView(){
+ heavens()
+ label('VISITORS FROM THE SEVEN STARS',320,28,20,'#8fc4ff','center','serif')
+ label('Talia, envoy of the Seven Stars',320,48,11,jade)
+ label('“The Impermanent Commonwealth would have you as a member, a friend,',320,70,12,white)
+ label('or a neighbour who says no. No answer closes the others for ever. Ask your people.”',320,86,12,white)
+ if(choice===3)label('“I see you still carry the splinter. The offer is the same.”',320,104,11,'#ff9aa4')
+ counsel.forEach(([name],i)=>{
+  let y=114+i*27,here=home[i],done=asked&(1<<i)
+  rect(20,y,230,24,heard===i?'#8fc4ff':'#2a2140');rect(21,y+1,228,22,'#100c20')
+  label((i+1)+'  '+(here?name:'Not yet home'),30,y+16,11,here?done?gold:white:'#6d5f7a','left')
+  if(here&&done)label('✓',240,y+16,12,jade,'right')
+ })
+ if(heard>=0){
+  g.drawImage(temple116.figure(heard),270,126,110,110)
+  words128(counsel[heard][1],388,152,230,15)
+ }else words128(home.some(k=>k)?'Press 1–7 to ask a traveler who has come home.':'None of your travelers is home yet. You may answer for yourself, and ask them later.',290,160,310,15)
+ if(league){
+  label('Your answer: '+replies[league-1][0],445,270,11,gold)
+  words128(replies[league-1][1],280,290,340,12,jade)
+ }
+ label(unheard()?unheard()+' still to hear before you answer':'ENTER   Give Talia an answer',320,339,12,unheard()?'#8d7a90':jade)
+ label('ESC   Return to the suns',320,354,10,white)
+}
+function answerView(){
+ heavens()
+ label('“What shall I carry home?”',320,110,22,'#8fc4ff','center','serif')
+ label('You may change your answer whenever you return.',320,140,11,white)
+ replies.forEach(([name],i)=>{let y=168+i*44;rect(170,y,300,36,league===i+1?jade:gold);rect(171,y+1,298,34,'#140d22');label((i+1)+'   '+name,320,y+23,12,white)})
+ label('1–3  Answer        ESC  Ask again',320,330,12,jade)
+}
 function mapView(){
  heavens()
  label(rubble?'THE SIX GUARDIANS':'THE WAR OF THE SIX FACES',320,26,22,gold,'center','serif')
  label(rubble?'What each Face stood for has got up and is standing beside the rubble.':'The black stone stands over the seven suns. Each Face holds one dark.',320,44,11,white)
+ if(choice){rect(8,8,116,22,'#8fc4ff');rect(9,9,114,20,'#140d22');label('V  The envoy',66,23,11,white);if(league)label(replies[league-1][2],66,44,10,'#8fc4ff')}
  if(choice){rect(516,8,116,22,'#d8283a');rect(517,9,114,20,'#140d22');label(rubble?'G  The Faces':'G  Guardians',574,23,11,white)}
  faces.slice(0,6).forEach((c,i)=>{
   let won=(rubble?risen:felled)&(1<<i),on=pick===i
@@ -436,7 +489,7 @@ function endView(){
 function frame(dt){
  age+=dt;wipe-=dt
  if(view==='fight'&&!paused)step(dt)
- ;({map:mapView,brief:briefView,fight:fightView,won:resultView,lost:resultView,cube:cubeView,end:endView})[view]()
+ ;({map:mapView,brief:briefView,fight:fightView,won:resultView,lost:resultView,cube:cubeView,end:endView,envoy:envoyView,answer:answerView})[view]()
 }
 function approach(i){
  if(i<6||guarded())brief(i)
@@ -447,12 +500,13 @@ function press(k){
  if(view==='map'){
   if(k==='Escape')leave()
   else if(k==='KeyG')turnOver()
+  else if(k==='KeyV')visit()
   else if(k==='ArrowRight'||k==='ArrowDown'){let n=faced()&&!rubble?7:6;pick=(pick+1)%n}
   else if(k==='ArrowLeft'||k==='ArrowUp'){let n=faced()&&!rubble?7:6;pick=(pick+n-1)%n}
   else if(digit&&digit<=6){approach(digit-1)}
   else if(digit===7&&faced()&&!rubble){pick=6;approach(6)}
   else if(k==='Enter')approach(pick)
-  else if(k==='KeyR'){if(wipe>0){felled=choice=risen=0;rubble=false;pick=0;wipe=0;remember()}else wipe=3}
+  else if(k==='KeyR'){if(wipe>0){felled=choice=risen=asked=league=0;rubble=false;pick=0;wipe=0;remember()}else wipe=3}
  }else if(view==='brief'){
   if(k==='Enter')fight();else if(k==='Escape')view='map'
  }else if(view==='fight'){
@@ -472,6 +526,12 @@ function press(k){
   if(k==='Enter'&&age>.6)fight();else if(k==='Escape')view='map'
  }else if(view==='cube'){
   if(digit&&digit<=3){choice=digit;view='end';age=0;remember();tone(392,784,.8)}else if(k==='Escape')view='map'
+ }else if(view==='envoy'){
+  if(k==='Escape')view='map'
+  else if(digit&&digit<=7)hear(digit-1)
+  else if(k==='Enter'&&!unheard()){view='answer';age=0}
+ }else if(view==='answer'){
+  if(digit&&digit<=3){league=digit;remember();view='envoy';heard=-1;tone(392,784,.8)}else if(k==='Escape')view='envoy'
  }else if(view==='end'){
   if(k==='Enter'||k==='Escape')view='map'
  }
@@ -481,7 +541,12 @@ function click(x,y,button){
  if(view==='map'){
   let i=faces.findIndex(c=>hypot(x-c.x,y-c.y)<34)
   if(choice&&x>=516&&y<=30)turnOver()
+  else if(choice&&x<=124&&y<=30)visit()
   else if(i>=0&&(i<6||!rubble))approach(i);else if(!rubble&&faced()&&hypot(x-320,y-285)<34)approach(6);else if(y>340&&x>430)leave()
+ }else if(view==='envoy'){
+  if(x<=250&&y>=114&&y<303)hear(floor((y-114)/27));else if(y>345)view='map';else if(y>322)press('Enter')
+ }else if(view==='answer'){
+  if(x>=170&&x<=470&&y>=168&&y<292)press('Digit'+(1+min(2,floor((y-168)/44))));else if(y>310)view='envoy'
  }else if(view==='brief')press(y>318&&x>330?'Escape':'Enter')
  else if(view==='fight'){if(paused)paused=false;else{keyed=false;mouse={x,y};down=true}}
  else if(view==='cube'){if(y>=235&&y<=281)press('Digit'+(1+min(2,floor(max(0,x-30)/200))));else if(y>310)view='map'}
@@ -492,5 +557,5 @@ function pause(){if(view==='fight')paused=true}
 // The campaign music clock asks for a root note while a battle is being flown.
 const playing=()=>view==='fight'&&!paused?[110,123.47,98,92.5,82.41,87.31,73.42][f.id]:0
 return {enter,key:press,click,move,pause,playing,frame,
- state:()=>({view,pick,felled,choice,risen,rubble,paused,gift,fight:f})}
+ state:()=>({view,pick,felled,choice,risen,rubble,asked,league,paused,gift,fight:f})}
 })()
