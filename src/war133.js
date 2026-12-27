@@ -85,7 +85,7 @@ function brief(i){pick=i;view='brief';age=0}
 function fight(){
  let hull=[10,8,6][rank]+min(4,gift.meal)
  view='fight';age=0;paused=false;down=false;mouse=null
- let life=Math.round(faces[pick].life*(rubble?1.3:1))
+ let life=Math.round(faces[pick].life*(pick===4?1:1.25)*(rubble?1.3:1))
  for(let k in K)K[k]=0
  f={id:pick,t:0,x:320,y:310,hp:hull,max:hull,safe:1.5,dash:0,rest:0,cool:0,light:0,arm:0,
   boss:{x:320,y:92,h:life,max:life},ward:0,phase:1,risen:rubble,again:false,
