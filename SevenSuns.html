@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Seven Suns CXXXVIII • The Wild Provinces</title>
+<!doctype html><meta charset=utf-8><title>Seven Suns CXXXIX • Clear Sight</title>
 <style>body{margin:0;background:#080713;color:#feda90;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,177.77vh);image-rendering:pixelated;cursor:crosshair}details{position:fixed;bottom:0;right:0;opacity:.55;background:#120f20;font:12px monospace;max-width:95vw;max-height:85vh;overflow:auto}pre{white-space:pre-wrap}</style>
 <input id="journey" type="file" accept=".html,.htm" hidden><canvas width=640 height=360></canvas><details><summary>Credits</summary><pre>The War of the Six Faces adapts The Pleiadian Wars by The Logos / Moshe Reed and Kingdoms of Min-Hapi, CC BY-SA 4.0. The battles above the seven suns are new to this game.
 https://github.com/Lucifer1888616/pleiadian-wars
@@ -2603,8 +2603,8 @@ function hazard(){
  let b=j*2.4,k=1+((j*17%10)/10)-rush.left*3
  stroke(320+cos(b)*215*k,180+sin(b)*98*k,320+cos(b)*285*k,180+sin(b)*148*k,jade+'85',2)}
  }
- rect(9,291,111,24,ink);rect(13,309,103*(1-rush.wait/recovery),3,jade)
- label('Z  DASH  '+(rush.wait>0?rush.wait.toFixed(1):'READY'),64,304,11,rush.wait>0?white:jade)
+ if(rush.wait>0||detail()){rect(9,291,111,24,ink);rect(13,309,103*(1-rush.wait/recovery),3,jade)
+ label('Z  DASH  '+(rush.wait>0?rush.wait.toFixed(1):'READY'),64,304,11,rush.wait>0?white:jade)}
  if(echo>0){rect(9,269,132,20,ink);label('DODGE   +3 MANA',75,283,12,gold)}
 }
 
@@ -2685,6 +2685,7 @@ function draw130(){
  rect(97,37,446,25,ink)
  label(world128[j]+'  •  '+(path128?q.caught+' released':'+5 life  +2 mana'),320,56,12,c)
  }
+ if(!(q.time>0||q.ready||detail()))return
  rect(12,153,147,22,ink)
  label(q.time>0?echoName130()+'  '+q.time.toFixed(1):q.ready?'Shift Q  '+echoName130():'Triad to recharge',85,168,11,q.ready||q.time?c:white)
 }
@@ -3123,7 +3124,7 @@ function panelSwitch(v){
 }
 const pages=[
  ['Options'],
- ['Combat',['WASD','Move. Use the mouse or ← → to turn.'],['Click / Space','Hold to cast. Scroll to switch. Enter opens staves.'],['Triad • 4 sec','Hit with 1–3. Finish 1 heal, 2 damage, 3 mana.'],['Z / Right click','Dash. Evading an attack gives 3 mana.'],['Shift','Hold for Logos sight. Release to recharge.'],['E / R','Use your blessing or spend an ankh for protection.'],['Q in combat','Invoke at seven lights. Defeats and dodges charge it.']],
+ ['Combat',['WASD','Move. Use the mouse or ← → to turn.'],['Click / Space','Hold to cast. Scroll to switch. Enter opens staves.'],['Triad • 4 sec','Hit with 1–3. Finish 1 heal, 2 damage, 3 mana.'],['Z / Right click','Dash. Evading an attack gives 3 mana.'],['Shift','Hold for Logos sight and field details.'],['E / R','Use your blessing or spend an ankh for protection.'],['Q in combat','Invoke at seven lights. Defeats and dodges charge it.']],
  ['Explore',['Tab • map','N tours unseen rooms. 6 life, 7 mana, 8 ankh.'],['Tab then G','Find the pink lotus to shorten blessing recovery.'],['Tab then I','Find the ibis. Close the map and press I nearby.'],['1–4 in song','Repeat the lights. R replays. Esc leaves.'],['Map click','Place or select a pin. Right-click removes it.'],['Map 1–5','Choose a shrine. Walk near it to activate it.'],['Map Enter','Travel between active shrines. 0 resets the trail.']],
  ['Journey',['Enter / L','New campaign or replay a code. Replaces autosave.'],['T / Y','Start or resume the separate boss trial.'],['C / V','Load autosave or manual save on the title screen.'],['J / H','Open the field guide or review gifts and progress.'],['F','Write the shared manual save during play or pause.'],['P then X','Download a checkpoint. Open it and press B.'],['P then Q','Save and return to the title screen.']]
 ]
@@ -5296,12 +5297,14 @@ function trackPair(){
  seek=false
  nav.notice='T   Next pair    •    Z   Dash through each link before either falls'
 }
+// The play screen shows what can be acted on now. Holding Shift lists everything else.
+const detail=()=>!!(K.ShiftLeft||K.ShiftRight)
 function chainPanel(){
  if(!nav||nav.cuts===undefined||duel)return
  let count=nav.cuts,remaining=mobs.filter(o=>o.anchor&&o.oath).length
  let col=count===3?jade:count+remaining<3?'#ffb691':'#ebbaff'
- rect(534,210,101,20,ink)
- label(remaining?'T PAIRS  '+count+'/3':count===3?'UNBOUND':'CUTS  '+count+'/3',584,224,11,col)
+ if(detail()){rect(534,210,101,20,ink)
+ label(remaining?'T PAIRS  '+count+'/3':count===3?'UNBOUND':'CUTS  '+count+'/3',584,224,11,col)}
  if(nav.target?.pair){
  rect(125,68,390,21,ink)
  label(count+remaining<3?'Z   Break a chain for mana and a double stun':'Z   Cut all three chains to block one boss seal',320,82,12,col)
@@ -6974,6 +6977,7 @@ function escortPage(){
 function escortHud(){
  if(!nav?.chests||duel||atlas||triad||trial||practice)return
  let i=escort76(),lit=i>=0&&clock-nav.favorAt<1.5
+ if(i<0&&!detail())return
  rect(10,213,108,32,ink)
  if(i<0){label('0   SPIRITS',64,233,11,gold);return}
  visitSpirit(i,31,229,34,1)
@@ -7446,7 +7450,7 @@ function scene(){
  }
  if(seeing)rect(0,31,640,289,'#33ddff12')
  if(!atlas){
- rect(534,144,101,16,ink);label('J  FIELD GUIDE',584,156,10,gold);rect(534,160,101,15,ink);label('H  PROGRESS',584,171,10,jade)
+ if(detail()){rect(534,144,101,16,ink);label('J  FIELD GUIDE',584,156,10,gold);rect(534,160,101,15,ink);label('H  PROGRESS',584,171,10,jade)}
  if(nav?.grove97){
  let q=nav.grove97,inside=within97({x,y})
  rect(207,291,226,22,ink)
@@ -7491,23 +7495,23 @@ function scene(){
  if(nearbySite()>=0&&timer<=0){rect(151,257,338,21,ink);label(shrineNames[nearbySite()].toUpperCase()+'   /   TAB • 1–5 • ENTER TO TRAVEL',320,271,12,jade)}
  if(nearby()){rect(166,282,308,26,ink);label('I   /   Listen to the captive ibis',320,300,13,jade)}
  if(guard){let u=nav&&(nav.target||seek||!mobs.length)?150:36;bird(n,u,65,58);label('WARD',u,104,10,gold)}
- if(!duel&&nav?.quills!==undefined){rect(534,193,101,16,ink);label((nav.target?.key==='KeyU'?'U STOP   ':'U FIND   ')+nav.quills+'/3',584,205,10,jade)}
- if(!duel&&items.some(o=>o.k==='cage')){rect(534,176,101,16,ink);label('TAB + I   IBIS',584,188,10,jade)}
+ if(detail()&&!duel&&nav?.quills!==undefined){rect(534,193,101,16,ink);label((nav.target?.key==='KeyU'?'U STOP   ':'U FIND   ')+nav.quills+'/3',584,205,10,jade)}
+ if(detail()&&!duel&&items.some(o=>o.k==='cage')){rect(534,176,101,16,ink);label('TAB + I   IBIS',584,188,10,jade)}
  }
  if(!atlas&&nearbySite()>0&&!nav.sites[nearbySite()].blessed){
  rect(149,257,342,22,ink);label('B   Seven Lamps    /    '+offerings[nearbySite()]+'    •    Tab  Travel',320,272,12,gold)}
  if(!atlas&&nav?.hidden){
  let close=nearVeil()
- rect(534,249,101,18,ink)
- label(close?'G  LIFT VEIL':'G  EYES  '+nav.hidden.filter(o=>o.open).length+'/'+nav.hidden.length,584,262,11,close?jade:gold)
+ if(detail()){rect(534,249,101,18,ink)
+ label(close?'G  LIFT VEIL':'G  EYES  '+nav.hidden.filter(o=>o.open).length+'/'+nav.hidden.length,584,262,11,close?jade:gold)}
  if(nav.hidden.length===3&&nav.hidden.some(o=>o.open)&&!nav.chanted){
  rect(534,267,101,10,ink);label('N  VERSE',584,275,10,jade)}
  if(close){rect(215,214,210,23,ink);label('G   /   LIFT THE VEIL',320,230,13,jade)}
  }
- if(!atlas&&nav?.chests){
+ if(detail()&&!atlas&&nav?.chests){
  rect(534,230,101,18,ink);label('C  CHESTS  '+nav.chests.filter(o=>o.open).length+'/4',584,243,11,gold)
  }
- if(!atlas&&nextLock()){
+ if(detail()&&!atlas&&nextLock()){
  rect(10,248,108,17,ink);label('X  '+lockNames[nextLock().id].toUpperCase()+' KEY',64,260,11,lockColors[nextLock().id])
  }
  escortHud();if(!atlas)chainPanel();bondCue();direction();chart(atlas)

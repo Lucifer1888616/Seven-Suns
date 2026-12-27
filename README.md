@@ -1,11 +1,11 @@
 # Seven-Suns
 
-## Seven Suns 138 — The Wild Provinces
+## Seven Suns 139 — Clear Sight
 
 Download **SevenSuns.html** and open it locally in a desktop browser. The game includes its assets and runs offline. Progress is stored in your browser. Keep the same file location for local saves.
 
 - Press **N** to select Divine Presence or Green Emptiness. Press **Enter** from the main menu to begin a campaign.
-- Use **WASD** to move and the arrow keys to turn. Press **/** for controls.
+- Use **WASD** to move and the arrow keys to turn. Press **/** for controls. The play screen shows what you can act on now; hold **Shift** to list field actions and their counts.
 - Press **F** at a Green Gate to meet a traveler. Choose **1–3** to help them before the duel.
 - From the main menu press **J**, **P**, then **H** to visit the Hall of Welcome. Press **T** to cycle through returning travelers or walk up and press **E**. The latest choice for each guest carries across campaigns and restored saves.
 
