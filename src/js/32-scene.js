@@ -193,13 +193,14 @@ function scene(){
  let u=m.x-x,v=m.y-y,d=u*c+v*s;if(d<.08||d>17||(m.k=="obelisk"&&d<.8))continue
  let demon=m.b!==undefined
  let X=320+330*(v*c-u*s)/d,H=300/(demon?max(d,1.18):d)*(m.sentry?1.65:m.b===9?1.58:m.b===13?1.0425:m.b>=10?1.39:m.b===3?1.9:m.b==4?1.04:m.b==8?1.4:demon?1.24:m.item?(m.k=="obelisk"?1.04:m.k=="cage"?.93:m.k=="torch"?.87:m.k=="lotus"?.65:.36):m.k?1:.13)
- if(m===boss&&n===6)H=min(460,2160/d)
+ // An Archon grows as you near it, but never so far that its head leaves the screen.
+ if(m===boss)H=min((n===6?1100:540)/max(d,1.18),(144+180/max(d,1.18))/.94)
  if(m.strain)H*=m.strain===7?.62:m.strain===6?1.16:1
  let Y=demon?180+180/max(d,1.18)-H*.46:180+(m.item?(m.k=="obelisk"?31:m.k=="cage"?34:m.k=="torch"?29:104)/d:0)+(m.k?5*sin(t*3+m.x):0)
  Y+=(eyeLift-levelAt(m.x,m.y))/d
  if(m.b==4)Y-=H*(.12+.06*sin(clock*8+m.x))
  if(m.b===10||m.b===12)Y-=H*(.11+.045*sin(clock*5+m.x))
- if(m.b==3)Y=(n===6?max(193,76+H*.46):180)+sin(clock*3)*4
+ if(m.b==3)Y=180+180/max(d,1.18)-H*(n===6?.44:.46)
  if(m.k==="obelisk"){H=390/d;Y=180+(180+eyeLift-levelAt(m.x,m.y))/d-H/2}
  if(m.k==="flora"){drawFlora(m,X,d,depth);continue}
  if(X+H/2<0||X-H/2>=640)continue
@@ -286,7 +287,7 @@ function scene(){
  else if(gauntlet)label((pick+1)+'/7   '+elapsed.toFixed(1)+'s',623,20,13,gold,'right')
  else label(mobs.length?duel?'BOSS  /  '+(boss.h<=boss.max/2?'II':'I'):'WARDENS  '+mobs.length:'GATE OPEN',623,20,13,mobs.length?white:jade,'right')
  if(timer>0&&!(echo130.time>0&&allowed130()&&temple116.earned())){rect(97,37,446,25,ink);label(msg,320,55,13,white)}
- if(duel&&mobs.length){rect(188,36,264,34,ink);label(roar93(boss)?'1  TIDE   /   BREAK THE CROWN':boss.weave?.broken93?'CROWN BROKEN   /   DODGE FAN':rulers[n].toUpperCase()+(boss.shield?'  /  SHIELDED':boss.weave?'  /  LOCKED':''),320,51,12,colors[n]);rect(195,57,250,6,'#473646');rect(195,57,250*boss.h/boss.max,6,colors[n]);if(roar93(boss))rect(195,65,250*boss.delay/.56,3,jade);forecast()}
+ if(duel&&mobs.length){rect(324,2,212,27,ink);label(roar93(boss)?'1  TIDE   /   BREAK THE CROWN':boss.weave?.broken93?'CROWN BROKEN   /   DODGE FAN':rulers[n].toUpperCase()+(boss.shield?'  /  SHIELDED':boss.weave?'  /  LOCKED':''),430,14,11,colors[n]);rect(336,20,188,5,'#473646');rect(336,20,188*boss.h/boss.max,5,colors[n]);if(roar93(boss))rect(336,26,188*boss.delay/.56,3,jade);forecast()}
  rect(0,320,640,40,ink)
  belt()
  if(!atlas&&(spell>=3||mana<price(spell))){

@@ -88,7 +88,7 @@ function fight(){
  let life=Math.round(faces[pick].life*(pick===4?1:1.25)*(rubble?1.3:1))
  for(let k in K)K[k]=0
  f={id:pick,t:0,x:320,y:310,hp:hull,max:hull,safe:1.5,dash:0,rest:0,cool:0,light:0,arm:0,
-  boss:{x:320,y:92,h:life,max:life},ward:0,phase:1,risen:rubble,again:false,
+  heading:-pi/2,boss:{x:320,y:92,h:life,max:life},ward:0,phase:1,risen:rubble,again:false,
   shots:[],bolts:[],ranks:[],motes:[],wave:0,clock:2,turn:0,decree:0,change:7,adapt:[0,0,0],
   charge:null,slam:null,quiet:null,fallen:0,note:'',noteTime:0}
  say(rubble?guardians[pick]:faces[pick].tell,5)
@@ -131,6 +131,7 @@ function dashShip(){
 }
 function fire(target){
  let a=Math.atan2(target.y-f.y,target.x-f.x),twin=hero?[-6,6]:[0]
+ f.heading=a
  for(let w of twin)f.shots.push({x:f.x-sin(a)*w,y:f.y+cos(a)*w,u:cos(a)*430,v:sin(a)*430,light:f.light,power:1/twin.length})
  f.cool=.16
 }
@@ -434,8 +435,10 @@ function fightView(){
  for(let s of f.shots)circle(s.x,s.y,hero?2:3,lights[s.light][1])
  for(let s of f.bolts){circle(s.x,s.y,s.r+1.5,'#000000aa');circle(s.x,s.y,s.r,s.col)}
  if(f.safe<=0||floor(f.t*10)%2){
-  g.beginPath();g.moveTo(f.x,f.y-13);g.lineTo(f.x+10,f.y+9);g.lineTo(f.x,f.y+4);g.lineTo(f.x-10,f.y+9);g.closePath()
+  g.save();g.translate(f.x,f.y);g.rotate(f.heading+pi/2)
+  g.beginPath();g.moveTo(0,-13);g.lineTo(10,9);g.lineTo(0,4);g.lineTo(-10,9);g.closePath()
   g.fillStyle=lights[f.light][1];g.fill()
+  g.restore()
  }
  circle(f.x,f.y,3,white)
  if(risen===63)seal(f.x,f.y+1,17)
