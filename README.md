@@ -2,6 +2,8 @@
 
 A first-person fantasy action game that runs offline in a desktop browser.
 
+[Watch the trailer](docs/release/trailer.mp4). It has flashing cuts.
+
 ## Play
 
 Download **SevenSuns.html** and open it. It holds all its art and sound. Progress is stored in your browser, so keep the file in the same place. A keyboard is needed; there is no touch or gamepad support. The play screen shows what you can act on now; hold **Shift** to list field actions. Short prompts explain each control when it first matters; turn them off or replay them in the options (**O**, then **T** or **R**).

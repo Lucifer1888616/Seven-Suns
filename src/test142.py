@@ -25,6 +25,9 @@ with sync_playwright() as p:
   # Walking into the Archon stops short of it, and it cannot walk onto the pilgrim.
   d=ev("(()=>{let low=99;for(let i=0;i<200;i++){hp=1e6;a=Math.atan2(boss.y-y,boss.x-x);K.KeyW=1;step82(.05);mode='play';low=Math.min(low,dist(boss))}K.KeyW=0;return low})()")
   assert d>(2.2 if stage==6 else 1.35),(stage,d)
+ # A pop-up message must not cover the Archon's health bar.
+ ev("begin(46);start(6);court();mode='play';prev=performance.now();until=t+9;notice='Seven Hands ready';frame(prev+16)")
+ assert ev("g.getImageData(340,21,1,1).data[0]")>150
  # Yaldaboath's size follows distance, so he does not stay glued to the view.
  heights=ev("""(()=>{begin(46);start(6);court();mode='play';let out=[];
   for(let far of [3,6,9]){x=boss.x;y=boss.y+far;a=-Math.PI/2;scene();let d=far;
