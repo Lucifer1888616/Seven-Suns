@@ -297,6 +297,14 @@ function step82(dt){
  let speed2=type==8?1.65:type==7?.75:1
  if(m.strain===5)angles=[...new Set(angles.flatMap(z=>[z-.3,z,z+.3]))]
  for(let z of angles)shots.push({x:m.x,y:m.y,u:cos(b+z)*speed2,v:sin(b+z)*speed2,col:type>3?colors[type-4]:gold})}
+ // The Archon is solid: the pilgrim is held at arm's length.
+ if(duel&&boss&&mobs.includes(boss)&&dist(boss)<bulk142()){
+ let turn=Math.atan2(y-boss.y,x-boss.x),far=bulk142()
+ for(let k=0;k<16;k++){
+ let at=turn+(k%2?1:-1)*Math.ceil(k/2)*pi/8,u=boss.x+cos(at)*far,v=boss.y+sin(at)*far
+ if(roomForStep(u,v)){x=u;y=v;break}
+ }
+ }
  shots=shots.filter(o=>{if(o.deflected)return false;o.x+=o.u*dt*2.15;o.y+=o.v*dt*2.15;if(nav?.grove97&&within97(o)){
  let q=nav.grove97
  if(++q.caught<=4){hp=min(lifeLimit(),hp+1);tone(440,550,.1)}

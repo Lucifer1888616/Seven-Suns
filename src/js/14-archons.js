@@ -168,8 +168,36 @@ function crown93(m,X,Y,H){
  }
  g.restore()
 }
+// Archons walk their courts on a course of their own, and stand still to cast.
+const pace142=[1.6,1.5,1.7,1.3,2.1,1.5,1.5]
+const bulk142=()=>n===6?2.4:1.5
+function fits142(u,v){
+ return [[0,0],[-.45,-.45],[.45,-.45],[-.45,.45],[.45,.45]].every(([i,j])=>!wall(u+i,v+j))
+}
+function roam142(m,dt){
+ m.moving=false
+ if(m.weave||m.release>0)return
+ if((m.rest142=(m.rest142||0)-dt)>0)return
+ if(!m.goal142){
+ let roll=randomFor(14200+(m.moves142=(m.moves142||0)+1))
+ for(let k=0;k<40&&!m.goal142;k++){
+ let u=2.5+roll(15),v=2.5+roll(8),far=hypot(u-m.x,v-m.y)
+ if(far<3||far>9)continue
+ let open=true
+ for(let j=.25;j<=far&&open;j+=.25)open=fits142(m.x+(u-m.x)*j/far,m.y+(v-m.y)*j/far)
+ if(open)m.goal142={x:u,y:v}
+ }
+ if(!m.goal142)return
+ }
+ let u=m.goal142.x-m.x,v=m.goal142.y-m.y,far=hypot(u,v),step=min(far,pace142[n]*dt*(m.h<=m.max/2?1.3:1))
+ let X=m.x+u/(far||1)*step,Y=m.y+v/(far||1)*step
+ // Never walk onto the pilgrim: choose another course instead.
+ if(far<.05||!fits142(X,Y)||hypot(X-x,Y-y)<bulk142()&&hypot(X-x,Y-y)<dist(m)){delete m.goal142;m.rest142=.2;return}
+ m.walk=(m.walk||0)+step*8;m.x=X;m.y=Y;m.moving=true
+}
 function attack(m,dt){
  decree(m,dt)
+ roam142(m,dt)
  m.shield=Math.max(0,m.shield-dt)
  m.delay-=dt
  if(m.delay<=.56&&!m.weave){
@@ -180,7 +208,7 @@ function attack(m,dt){
  let low=m.weave.low,j=m.round
  shots.push(...volley(m))
  m.weave=null;m.round++;m.release=.27
- if(n===2)m.x=[12.5,6.5,9.5][j%3]
+ if(n===2){let to=[12.5,6.5,9.5][j%3];if(fits142(to,m.y)){m.x=to;delete m.goal142}}
  if(n===3)m.shield=.88
  m.delay=[1.5,1.6,1.55,2.6,1.12,1.55,1.18][n]*(low?.77:1)
 }

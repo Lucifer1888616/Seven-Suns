@@ -316,7 +316,7 @@ function sigil87(m,X,Y,H){
  g.rotate(pi/4);rect(-r*.42,-r*.42,r*.84,r*.84,spell===4?hues[4]:white)
  g.restore()
 }
-function targets86(){return mobs.filter(m=>{let b=Math.atan2(m.y-y,m.x-x)-a;return cos(b)>0&&abs(sin(b))*dist(m)<(m.b==3?(n===6?min(1.83,dist(m)*.39):.66):m.b===13?.30:.4)&&clear(m)}).sort((p,q)=>dist(p)-dist(q))}
+function targets86(){return mobs.filter(m=>{let b=Math.atan2(m.y-y,m.x-x)-a;return cos(b)>0&&abs(sin(b))*dist(m)<(m.b==3?(n===6?1.1:.66):m.b===13?.30:.4)&&clear(m)}).sort((p,q)=>dist(p)-dist(q))}
 function staff(){
  let bob=settings[4]?0:(K.KeyW||K.KeyS||K.KeyD||K.KeyA)?5:1
  let u=(duel&&n===6?483:320)+sin(6*t)*bob,v=209+sin(9*t)*bob+max(0,fire)*(settings[4]?0:26)
