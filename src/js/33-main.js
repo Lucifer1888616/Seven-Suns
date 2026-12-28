@@ -42,7 +42,7 @@ function frame(now){if(screen128){age128+=min(.05,(now-prev)/1000);prev=now;draw
  if(mode=='pause')label('Finish with 1 for +12 life, 2 for +3 damage, 3 for +4 mana',320,296,10,white)
  if(mode=='pause')label(repeatHall?'REPLAY   /   Q  Return to report':practice?'PRACTICE   /   Q  Choose opponent':pilgrimage?'F  Daily save   •   X  Download playable checkpoint':'F  Manual save   •   X  Download playable checkpoint',320,310,12,jade)
  label(mode=='dead'?'THE SUN SETS':'PAUSED',320,152,32,gold,'center','serif');label(mode=='dead'?'ENTER  /  RETURN TO BATTLE':'P  /  RESUME',320,195,14);label(hero?'Q during play  •   Solar Swarm  •  Q again to switch Spread and Focus':'Q during play  •   Seven Hands  •  Heal, gain mana and catch bolts for shelter',320,260,12,jade);label('Triad • Hit with all three spells within 4 seconds',320,282,12,gold);label('M  Audio '+(muted?'off':'on')+(practice?'    •    Q  Choose archon':'    •    Q  Main menu'),320,228,12)}}
- if(until>t){let z=mode==='menu'?84:0;rect(153,6+z,334,23,ink);label(notice,320,22+z,12,jade)}
+ if(until>t){let z=mode==='menu'?84:duel?30:0;rect(153,6+z,334,23,ink);label(notice,320,22+z,12,jade)}
  if(mode!='play'&&mode!='intro'&&mode!='wheel'&&document.pointerLockElement)document.exitPointerLock()
  requestAnimationFrame(frame)}
 let music,beat=0
